@@ -84,13 +84,13 @@
   <!-- الخطوة 1 -->
   <section class="card">
     <h2><span class="num">1</span> تعبئة استبانة الوزارة</h2>
-    <p>عبّئ الاستبانة أدناه كاملة واضغط «إرسال» في نهايتها، ثم اضغط زر «أنهيت التعبئة».</p>
+    <p>عبّئ الاستبانة أدناه كاملة واضغط «إرسال» في نهايتها، ثم انزل أسفلها وضع علامة على الإقرار واضغط زر «أنهيت التعبئة».</p>
     <iframe id="surveyFrame" title="استبانة وزارة التعليم"></iframe>
     <div class="note" id="gateNote" role="status">لا يظهر نموذج تأكيد الإرسال إلا بعد تعبئة الاستبانة أعلاه وإرسالها.</div>
     <label class="declare"><input type="checkbox" id="declare" disabled>
       <span>أقرّ بأنني عبّأت استبانة الوزارة كاملة وضغطت «إرسال» وظهرت لي رسالة اكتمالها.</span></label>
     <div class="actions">
-      <button class="btn btn-primary" id="iDone" disabled>✔ أرسلت الاستبانة، انتقل إلى التأكيد</button>
+      <button class="btn btn-primary" id="iDone" disabled>✔ أنهيت التعبئة</button>
       <a class="btn btn-ghost" id="openSurvey" target="_blank" rel="noopener">لم تظهر الاستبانة؟ افتحها في نافذة جديدة ↗</a>
     </div>
   </section>
@@ -171,7 +171,7 @@ function tick(){
   if(left > 0){ $("gateNote").textContent = "أكمل الاستبانة وأرسلها. يتاح الإقرار بعد " + left + " ثانية."; return; }
   clearInterval(timer);
   $("declare").disabled = false;
-  $("gateNote").textContent = "بعد إرسال الاستبانة وظهور رسالة اكتمالها، ضع علامة على الإقرار ثم انتقل إلى التأكيد.";
+  $("gateNote").textContent = "بعد إرسال الاستبانة وظهور رسالة اكتمالها، ضع علامة على الإقرار ثم اضغط «أنهيت التعبئة».";
 }
 // النقر داخل الاستبانة ينقل التركيز إلى إطارها
 const watch = setInterval(() => {
