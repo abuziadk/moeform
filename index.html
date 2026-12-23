@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>استبانة جاهزية المدارس للاحتماء الآمن لجميع المدارس بالتعليم العام</title>
+<title>حصر منجزات سفراء الثقافة المؤسسية لعام 2026م - 1448هـ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -39,10 +39,18 @@
   .btn-ghost:hover{background:var(--brand-soft)}
   .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
   .note{background:#fff8eb;border:1px solid #f1dcb0;color:#7a5410;border-radius:12px;padding:10px 14px;font-size:15px;margin-top:12px}
-  .locked{position:relative}
-  .locked .lock{display:flex}
-  .lock{display:none;position:absolute;inset:0;background:rgba(255,255,255,.88);border-radius:var(--radius);
-        align-items:center;justify-content:center;text-align:center;padding:20px;font-weight:700;color:var(--muted);z-index:2}
+  [hidden]{display:none!important}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .declare{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-weight:700;cursor:pointer}
+  .declare input{width:22px;height:22px;margin-top:3px;accent-color:var(--brand);flex:none}
+  .field{margin-top:14px}
+  .field label,.field legend{display:block;font-weight:700;margin-bottom:6px;padding:0}
+  .field input[type=text],.field select{width:100%;font:inherit;padding:12px 14px;border:1px solid #b9c8c5;border-radius:12px;background:#fff;color:var(--ink)}
+  fieldset.field{border:0;padding:0;margin:14px 0 0}
+  .radios{display:flex;gap:22px}
+  .radios label{display:flex;align-items:center;gap:8px;font-weight:500;margin:0}
+  .radios input{width:20px;height:20px;accent-color:var(--brand)}
+  .msg{border-radius:12px;padding:10px 14px;margin-top:14px;font-weight:700;background:#fdecec;border:1px solid #f0bcbc;color:#9b1c1c}
   iframe{width:100%;height:760px;border:0;border-radius:12px;background:#fafafa;margin-top:12px}
   .done-box{display:none;text-align:center}
   .done-box.show{display:block}
@@ -54,7 +62,7 @@
 <body>
 
 <header>
-  <h1 id="pageTitle">استبانة جاهزية المدارس للاحتماء الآمن لجميع المدارس بالتعليم العام</h1>
+  <h1 id="pageTitle">حصر منجزات سفراء الثقافة المؤسسية لعام 2026م - 1448هـ</h1>
   <p>عبّئ الاستبانة أولاً، ثم أكّد الإرسال بتسجيل بيانات مدرستك</p>
 </header>
 
@@ -78,27 +86,42 @@
     <h2><span class="num">1</span> تعبئة استبانة الوزارة</h2>
     <p>عبّئ الاستبانة أدناه كاملة واضغط «إرسال» في نهايتها، ثم اضغط زر «أنهيت التعبئة».</p>
     <iframe id="surveyFrame" title="استبانة وزارة التعليم"></iframe>
+    <div class="note" id="gateNote" role="status">لا يظهر نموذج تأكيد الإرسال إلا بعد تعبئة الاستبانة أعلاه وإرسالها.</div>
+    <label class="declare"><input type="checkbox" id="declare" disabled>
+      <span>أقرّ بأنني عبّأت استبانة الوزارة كاملة وضغطت «إرسال» وظهرت لي رسالة اكتمالها.</span></label>
     <div class="actions">
-      <button class="btn btn-primary" id="iDone">✔ أنهيت التعبئة وأرسلت الاستبانة</button>
+      <button class="btn btn-primary" id="iDone" disabled>✔ أرسلت الاستبانة، انتقل إلى التأكيد</button>
       <a class="btn btn-ghost" id="openSurvey" target="_blank" rel="noopener">لم تظهر الاستبانة؟ افتحها في نافذة جديدة ↗</a>
     </div>
   </section>
 
   <!-- الخطوة 2 -->
-  <section class="card locked" id="step2">
-    <div class="lock">🔒 عبّئ الاستبانة أولاً، ثم اضغط «أنهيت التعبئة» لتظهر هذه الخطوة</div>
+  <section class="card" id="step2" hidden>
     <h2><span class="num">2</span> تأكيد الإرسال</h2>
-    <p>سجّل اسم المدرسة والرقم الوزاري واضغط «إرسال» في النموذج أدناه حتى يُحتسب لمدرستك.</p>
-    <iframe id="confirmFrame" title="نموذج تأكيد الإرسال" loading="lazy"></iframe>
-    <div class="actions">
-      <a class="btn btn-ghost" id="openConfirm" target="_blank" rel="noopener">لم يظهر النموذج؟ افتحه في نافذة جديدة ↗</a>
+    <p>سجّل بيانات مدرستك حتى تُحتسب. يُقبل كل رقم وزاري مرة واحدة فقط.</p>
+
+    <form id="confirmForm" hidden novalidate>
+      <div class="field"><label for="fSchool">اسم المدرسة</label><input type="text" id="fSchool" maxlength="150" autocomplete="off"></div>
+      <div class="field"><label for="fNumber">الرقم الوزاري</label><input type="text" id="fNumber" inputmode="numeric" maxlength="15" autocomplete="off"></div>
+      <fieldset class="field"><legend>الجنس</legend><div class="radios">
+        <label><input type="radio" name="gender" value="بنين"> بنين</label>
+        <label><input type="radio" name="gender" value="بنات"> بنات</label></div></fieldset>
+      <div class="field"><label for="fStage">المرحلة (عند وجود أكثر من مرحلة اختر الأعلى)</label>
+        <select id="fStage"><option value="">اختر المرحلة</option><option>الابتدائية</option><option>المتوسطة</option><option>الثانوية</option></select></div>
+      <div class="msg" id="formMsg" role="alert" hidden></div>
+      <div class="actions"><button class="btn btn-primary" id="sendBtn" type="submit">إرسال التأكيد</button></div>
+    </form>
+
+    <div id="googleBox" hidden>
+      <iframe id="confirmFrame" title="نموذج تأكيد الإرسال"></iframe>
+      <div class="actions"><a class="btn btn-ghost" id="openConfirm" target="_blank" rel="noopener">لم يظهر النموذج؟ افتحه في نافذة جديدة ↗</a></div>
     </div>
   </section>
 
   <section class="card done-box" id="doneBox">
     <div class="icon">🎉</div>
     <h2 style="justify-content:center">شكراً لكم</h2>
-    <p>إذا ظهرت لك رسالة «تم تسجيل ردّك» في نموذج التأكيد فقد اكتملت المهمة.</p>
+    <p id="doneText">إذا ظهرت لك رسالة «تم تسجيل ردّك» في نموذج التأكيد فقد اكتملت المهمة.</p>
   </section>
 </main>
 
@@ -107,10 +130,15 @@
 <script>
 /* ======== الإعدادات: عدّل هذه القيم فقط ======== */
 const CONFIG = {
-  TITLE: "استبانة جاهزية المدارس للاحتماء الآمن لجميع المدارس بالتعليم العام",
+  TITLE: "حصر منجزات سفراء الثقافة المؤسسية لعام 2026م - 1448هـ",
   // رابط استبانة الوزارة
-  SURVEY_URL: "https://customerexp.moe.gov.sa/s/P6crOxLztNJ4SLhp9Iqa",
-  // رابط نموذج تأكيد الإرسال (Google Form)
+  SURVEY_URL: "https://customerexp.moe.gov.sa/s/P55kWaAmFVnqOlbsuqha",
+  // رابط تطبيق الويب من Apps Script (ينتهي بـ /exec): يسجّل التأكيد ويمنع تكرار الرقم الوزاري
+  // إن تُرك فارغاً يظهر نموذج Google القديم، وهو لا يمنع التكرار
+  API_URL: "https://script.google.com/macros/s/AKfycbzQ7YeawpRTLbLmkgDy10JibAb-RSK3PdnK4jRE_EoRzZRNV0xGtwYlsZwSWMK671I_hQ/exec",
+  // أقل مدة بالثواني بين بدء الاستبانة وإتاحة الإقرار بإرسالها
+  MIN_SECONDS: 60,
+  // رابط نموذج تأكيد الإرسال القديم (Google Form)
   CONFIRM_FORM_URL: "https://docs.google.com/forms/d/e/1FAIpQLScAgITJ85q_Bu69i98fUzf0CGelkQ-oqNs0d0xfURdnuxXRzA/viewform",
   // اختياري: رابط CSV منشور لورقة ردود النموذج لعرض العدّاد. اتركه فارغاً لإخفاء العدّاد
   COUNT_CSV_URL: ""
@@ -122,7 +150,7 @@ const store = {
   get(k){ try{ return localStorage.getItem(k) }catch(e){ return null } },
   set(k,v){ try{ localStorage.setItem(k,v) }catch(e){} }
 };
-const KEY = "moe_survey_step_" + btoa(unescape(encodeURIComponent(CONFIG.SURVEY_URL))).slice(0,16);
+const KEY = "moe_survey_" + CONFIG.SURVEY_URL.split("/").pop();
 
 document.title = CONFIG.TITLE;
 $("pageTitle").textContent = CONFIG.TITLE;
@@ -130,27 +158,83 @@ $("openSurvey").href = CONFIG.SURVEY_URL;
 $("surveyFrame").src = CONFIG.SURVEY_URL;
 $("openConfirm").href = CONFIG.CONFIRM_FORM_URL;
 
-function unlockConfirm(){
-  $("iDone").disabled = false;
+// ===== قفل الخطوة الثانية =====
+// منصة الوزارة لا تُبلغ الصفحة بلحظة الإرسال، لذلك يعتمد القفل على: بدء الاستبانة فعلاً + مدة دنيا + إقرار صريح
+let startedAt = Number(store.get(KEY + "_start")) || 0;
+let timer = null;
+function startSurvey(){
+  if(!startedAt){ startedAt = Date.now(); store.set(KEY + "_start", startedAt); }
+  if(!timer){ timer = setInterval(tick, 1000); tick(); }
 }
-function showStep2(){
-  $("step2").classList.remove("locked");
-  $("s1").className = "done"; $("s2").className = "active";
-  if(!$("confirmFrame").src){
-    const u = CONFIG.CONFIRM_FORM_URL + (CONFIG.CONFIRM_FORM_URL.includes("?") ? "&" : "?") + "embedded=true";
-    $("confirmFrame").src = u;
-  }
-  $("step2").scrollIntoView({behavior:"smooth", block:"start"});
+function tick(){
+  const left = Math.ceil(CONFIG.MIN_SECONDS - (Date.now() - startedAt) / 1000);
+  if(left > 0){ $("gateNote").textContent = "أكمل الاستبانة وأرسلها. يتاح الإقرار بعد " + left + " ثانية."; return; }
+  clearInterval(timer);
+  $("declare").disabled = false;
+  $("gateNote").textContent = "بعد إرسال الاستبانة وظهور رسالة اكتمالها، ضع علامة على الإقرار ثم انتقل إلى التأكيد.";
 }
+// النقر داخل الاستبانة ينقل التركيز إلى إطارها
+const watch = setInterval(() => {
+  if(document.activeElement === $("surveyFrame")){ clearInterval(watch); startSurvey(); }
+}, 400);
+$("openSurvey").addEventListener("click", startSurvey);
+$("declare").addEventListener("change", e => { $("iDone").disabled = !e.target.checked; });
 
-$("iDone").addEventListener("click", () => { store.set(KEY,"done"); showStep2(); });
+function showStep2(scroll){
+  $("step2").hidden = false;
+  $("s1").className = "done"; $("s2").className = "active";
+  if(CONFIG.API_URL){
+    $("confirmForm").hidden = false;
+  }else{
+    $("googleBox").hidden = false;
+    if(!$("confirmFrame").src)
+      $("confirmFrame").src = CONFIG.CONFIRM_FORM_URL + (CONFIG.CONFIRM_FORM_URL.includes("?") ? "&" : "?") + "embedded=true";
+  }
+  if(scroll) $("step2").scrollIntoView({behavior:"smooth", block:"start"});
+}
+$("iDone").addEventListener("click", () => {
+  if(!$("declare").checked) return;
+  store.set(KEY, "done"); showStep2(true);
+});
+
+// ===== إرسال التأكيد =====
+const toLatin = v => v.replace(/[٠-٩]/g, d => d.charCodeAt(0) - 1632).replace(/[۰-۹]/g, d => d.charCodeAt(0) - 1776);
+function showMsg(t){ $("formMsg").textContent = t; $("formMsg").hidden = !t; }
+$("confirmForm").addEventListener("submit", async e => {
+  e.preventDefault(); showMsg("");
+  const g = document.querySelector("input[name=gender]:checked");
+  const data = {
+    school: $("fSchool").value.trim(),
+    number: toLatin($("fNumber").value).replace(/\s/g, ""),
+    gender: g ? g.value : "", stage: $("fStage").value
+  };
+  if(!data.school) return showMsg("اكتب اسم المدرسة.");
+  if(!/^\d{3,10}$/.test(data.number)) return showMsg("اكتب الرقم الوزاري بالأرقام فقط.");
+  if(!data.gender) return showMsg("اختر الجنس.");
+  if(!data.stage) return showMsg("اختر المرحلة.");
+  const b = $("sendBtn"); b.disabled = true; b.textContent = "جارٍ الإرسال…";
+  try{
+    const res = await fetch(CONFIG.API_URL, {method:"POST", body:JSON.stringify(data)});
+    const out = await res.json();
+    if(out.ok){
+      $("step2").hidden = true; $("s2").className = "done";
+      $("doneText").textContent = "تم تسجيل تأكيد مدرستك بالرقم الوزاري " + data.number + ".";
+      $("doneBox").classList.add("show"); loadCount();
+    }else if(out.error === "duplicate"){
+      showMsg("الرقم الوزاري " + data.number + " مسجّل مسبقاً، ولا يمكن تسجيله مرة أخرى.");
+    }else showMsg("لم يُسجّل التأكيد. راجع البيانات وأعد المحاولة.");
+  }catch(err){ showMsg("تعذّر الاتصال. تحقّق من الإنترنت وأعد المحاولة."); }
+  b.disabled = false; b.textContent = "إرسال التأكيد";
+});
 
 // استعادة الحالة إذا رجع المستخدم للصفحة
-if(store.get(KEY) === "done") showStep2();
+if(store.get(KEY) === "done"){ showStep2(false); startedAt = startedAt || 1; }
+if(startedAt) startSurvey();
 
-// اكتشاف إرسال نموذج التأكيد: يعيد Google Forms تحميل الإطار بعد الإرسال
+// نموذج Google القديم: يعيد تحميل الإطار بعد الإرسال
 let loads = 0;
 $("confirmFrame").addEventListener("load", () => {
+  if(!$("confirmFrame").src) return;
   loads++;
   if(loads >= 2){ $("doneBox").classList.add("show"); $("s2").className = "done"; }
 });
