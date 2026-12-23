@@ -205,7 +205,7 @@ $("confirmForm").addEventListener("submit", async e => {
   const g = document.querySelector("input[name=gender]:checked");
   const data = {
     school: $("fSchool").value.trim(),
-    number: toLatin($("fNumber").value).replace(/\s/g, ""),
+    number: toLatin($("fNumber").value).replace(/[\s\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, "").replace(/^m/i, ""),
     gender: g ? g.value : "", stage: $("fStage").value
   };
   if(!data.school) return showMsg("اكتب اسم المدرسة.");
